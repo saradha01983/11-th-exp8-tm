@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 PHYSICS PRACTICAL — 8. கலோரிமானியைக் கொண்டு நியூட்டனின் குளிர்வு விதியை சரிபார்த்தல்</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #0284c7;
+    --accent: #16a34a;
+    --danger: #dc2626;
+    --purple: #7c3aed;
+    --gold: #eab308;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; padding: 15px; background: #e2e8f0; color: #0f172a; line-height: 1.55; }
+
+  .page-container {
+    max-width: 1280px; margin: 0 auto; background: var(--card);
+    padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  /* Clean Subscript & Superscript Alignment */
+  sub, sup {
+    line-height: normal;
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+  sub { vertical-align: sub; }
+  sup { vertical-align: super; }
+
+  /* Header */
+  .doc-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white; padding: 14px 20px; border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .doc-header h1 { margin: 0; font-size: 1.1rem; }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .team-selector {
+    background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 6px;
+    display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 0.9rem;
+  }
+  .team-selector select {
+    padding: 4px 8px; border-radius: 4px; border: none; font-weight: bold; color: #1e3a8a; cursor: pointer;
+  }
+  .hdr-btn {
+    background: #facc15; color: #000; border: none; padding: 8px 14px;
+    border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
+  }
+  .hdr-btn.viva-btn { background: #ffffff; color: #1e3a8a; }
+
+  .section-title {
+    background: #eff6ff; border-left: 5px solid var(--primary);
+    padding: 8px 14px; margin: 22px 0 12px 0; font-size: 1.08rem;
+    font-weight: bold; color: var(--primary); border-radius: 0 6px 6px 0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 4px; font-size: 0.95em;
+  }
+  .frac .num {
+    border-bottom: 1.5px solid #0f172a; padding: 0 6px 2px 6px; text-align: center; line-height: 1.25;
+  }
+  .frac .den {
+    padding: 2px 6px 0 6px; text-align: center; line-height: 1.25;
+  }
+
+  .concept-box {
+    background: #f0f9ff; border: 1.5px solid #38bdf8; border-left: 6px solid #0284c7;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.94rem;
+  }
+  .concept-box .tag {
+    display: inline-block; background: #0284c7; color: white; font-size: 0.76rem;
+    font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+  }
+  .concept-box.warn {
+    background: #fef2f2; border-color: #f87171; border-left-color: #dc2626; color: #7f1d1d;
+  }
+  .concept-box.warn .tag { background: #dc2626; }
+  .concept-box.success {
+    background: #f0fdf4; border-color: #4ade80; border-left-color: #16a34a; color: #14532d;
+  }
+  .concept-box.success .tag { background: #16a34a; }
+
+  .formula-grid {
+    display: grid; grid-template-columns: 1.15fr 1.85fr; gap: 15px; align-items: center;
+  }
+  @media (max-width: 820px) { .formula-grid { grid-template-columns: 1fr; } }
+  .formula-box {
+    background: #fefce8; border: 2px solid #eab308; border-radius: 8px;
+    padding: 14px; text-align: center; font-size: 1.0rem; font-weight: bold;
+  }
+  .f-row { margin: 8px 0; color: #1e3a8a; font-size: 1.08rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-bottom: 8px; }
+  th, td { border: 1px solid #94a3b8; padding: 4px 5px; text-align: center; }
+  th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+  .val-cell { font-weight: bold; color: var(--primary); }
+  .val-exc { font-weight: bold; color: #b45309; }
+
+  /* Lab Workspace */
+  .lab-workspace {
+    display: grid; grid-template-columns: 265px 1fr; gap: 15px;
+    background: #f1f5f9; padding: 15px; border-radius: 10px; border: 2px solid #94a3b8;
+  }
+  @media (max-width: 920px) { .lab-workspace { grid-template-columns: 1fr; } }
+
+  .apparatus-tray {
+    background: white; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .tray-title { font-weight: bold; font-size: 0.96rem; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  .app-row { display: flex; gap: 5px; align-items: stretch; }
+  .app-item {
+    flex: 1; padding: 6px 8px; border: 2px solid #0284c7; background: #e0f2fe; border-radius: 6px;
+    cursor: pointer; font-weight: 600; font-size: 0.77rem; text-align: left;
+    transition: 0.2s; display: flex; justify-content: space-between; align-items: center; color: #0f172a;
+  }
+  .app-item:hover { background: #bae6fd; }
+  .app-item.connected { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .plus-icon { font-size: 1.05rem; font-weight: 800; color: #0284c7; line-height: 1; }
+  .remove-btn {
+    display: none; align-items: center; justify-content: center;
+    background: #fee2e2; border: 1.5px solid #dc2626; color: #dc2626;
+    border-radius: 6px; padding: 0 7px; cursor: pointer; font-weight: bold; font-size: 0.82rem;
+  }
+  .remove-btn:hover { background: #fecaca; }
+
+  .tray-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .auto-connect-btn {
+    flex: 1; padding: 9px 8px; background: #475569; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+  .disconnect-all-btn {
+    padding: 9px 12px; background: #dc2626; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+
+  .circuit-stage {
+    background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 14px;
+  }
+  .status-banner {
+    background: #fef08a; padding: 8px 12px; border-radius: 6px; font-weight: bold;
+    color: #854d0e; margin-bottom: 10px; font-size: 0.88rem; text-align: center;
+  }
+  .status-banner.ready { background: #dcfce7; color: #166534; }
+
+  .setup-readout-grid {
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-bottom: 10px; align-items: center;
+  }
+  @media (max-width: 720px) { .setup-readout-grid { grid-template-columns: 1fr; } }
+
+  .setup-box {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px; text-align: center;
+  }
+
+  .readout-panel {
+    background: #1e293b; border: 3px solid #475569; border-radius: 12px; padding: 12px;
+    color: #f8fafc; display: flex; flex-direction: column; gap: 8px;
+  }
+  .digital-box {
+    background: #020617; border: 1.5px solid #38bdf8; border-radius: 8px;
+    padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .digital-label { font-size: 0.78rem; color: #93c5fd; font-weight: bold; }
+  .digital-val { font-family: monospace; font-size: 1.15rem; font-weight: 800; color: #facc15; }
+  .digital-val.exc { color: #4ade80; }
+
+  .controls-bar {
+    background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px 12px;
+  }
+  .btn { padding: 7px 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; color: white; font-size: 0.82rem; transition: 0.2s; }
+  .btn-step { background: #334155; }
+  .btn-rec { background: #16a34a; }
+  .btn-rec-all { background: #7c3aed; }
+  .btn-toggle { background: #0284c7; }
+  .btn-toggle.active { background: #ea580c; box-shadow: 0 0 0 2px #fed7aa; }
+  .btn-del { background: #dc2626; padding: 4px 9px; font-size: 0.78rem; }
+
+  /* Side-by-Side Table + Graph Layout */
+  .obs-graph-grid {
+    display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 16px; align-items: start;
+  }
+  @media (max-width: 1020px) { .obs-graph-grid { grid-template-columns: 1fr; } }
+
+  .table-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px;
+  }
+  .room-temp-banner {
+    background: #fef9c3; border: 1.5px solid #eab308; border-radius: 6px;
+    padding: 6px 10px; font-size: 0.85rem; font-weight: bold; color: #713f12;
+    margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .graph-card {
+    background: #ffffff; border: 2px solid #94a3b8; border-radius: 10px; padding: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .graph-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 8px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px;
+  }
+  .scale-badge {
+    font-size: 0.75rem; background: #fefce8; border: 1px solid #eab308;
+    padding: 4px 8px; border-radius: 5px; color: #713f12; font-weight: 600;
+  }
+
+  .record-helper-strip {
+    margin-top: 8px; background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: 7px;
+    padding: 8px 12px; font-size: 0.84rem; color: #14532d;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .record-helper-strip .coord-pill {
+    background: #0f172a; color: #facc15; padding: 3px 9px; border-radius: 5px;
+    font-family: monospace; font-weight: bold; font-size: 0.88rem;
+  }
+
+  .graph-readout-strip {
+    margin-top: 8px; background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 6px;
+    padding: 8px 10px; font-size: 0.83rem; color: #1e3a8a; font-weight: bold;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Calculations */
+  .calc-card {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 16px 18px; font-size: 0.92rem;
+  }
+  .calc-sub-title {
+    font-weight: bold; color: #1e3a8a; font-size: 0.96rem; margin: 0 0 8px 0;
+    border-bottom: 1.5px solid #cbd5e1; padding-bottom: 4px;
+  }
+  .math-line { margin: 8px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .sub-step-box {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fefce8; border: 1.5px solid #eab308; border-radius: 6px;
+    padding: 5px 10px; font-weight: bold; color: #713f12; font-size: 0.88rem;
+  }
+  .sub-val-hi { background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 4px; border: 1px solid #16a34a; }
+  .sub-val-lo { background: #e0f2fe; color: #1e3a8a; padding: 1px 6px; border-radius: 4px; border: 1px solid #0284c7; }
+  .sub-val-res { background: #fee2e2; color: #991b1b; padding: 1px 7px; border-radius: 4px; border: 1px solid #dc2626; }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin-top: 6px;
+  }
+
+  .procedure-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 20px; font-size: 0.95rem;
+  }
+  .procedure-card ul { margin: 0; padding-left: 20px; }
+  .procedure-card li { margin-bottom: 6px; }
+  .boxed-formula {
+    display: inline-block; border: 2px solid #1e3a8a; background: #eff6ff;
+    padding: 6px 14px; border-radius: 6px; font-weight: bold; font-size: 1.02rem;
+    color: #1e3a8a; margin-top: 8px;
+  }
+
+  .final-result {
+    background: #ecfdf5; border: 2px solid #16a34a; border-radius: 8px;
+    padding: 15px 20px; margin-top: 15px; font-size: 1.05rem; font-weight: bold; color: #14532d;
+  }
+
+  .modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 1000;
+  }
+  .modal-box {
+    background: white; padding: 22px; border-radius: 10px; max-width: 560px; width: 92%; max-height: 90vh; overflow-y: auto;
+  }
+  .viva-opt {
+    display: block; width: 100%; text-align: left; padding: 9px 12px; margin: 6px 0;
+    border: 1.5px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; font-size: 0.9rem;
+  }
+  .viva-opt:hover { background: #e0f2fe; border-color: #0284c7; }
+
+  @media print {
+    .apparatus-tray, .controls-bar, .header-actions, .concept-box, .btn-del, .record-helper-strip { display: none !important; }
+    .lab-workspace { grid-template-columns: 1fr; }
+    body { background: white; padding: 0; }
+    .page-container { box-shadow: none; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+  <!-- Header -->
+  <div class="doc-header">
+    <div>
+      <h1>11 PHYSICS PRACTICAL — 8. கலோரிமானியைக் கொண்டு நியூட்டனின் குளிர்வு விதியை சரிபார்த்தல்</h1>
+    </div>
+    <div class="header-actions">
+      <div class="team-selector">
+        <label for="teamSelect">Team No:</label>
+        <select id="teamSelect" onchange="changeTeam(this.value)"></select>
+      </div>
+      <button class="hdr-btn viva-btn" onclick="openViva()">❓ வாய்வழி கேள்விகள்</button>
+      <button class="hdr-btn" onclick="window.print()">🖨️ Print / PDF</button>
+    </div>
+  </div>
+
+  <!-- 1. Formula -->
+  <div class="section-title">1. நியூட்டனின் குளிர்வு விதி (FORMULA)</div>
+  <div class="concept-box">
+    <span class="tag">💡 தத்துவ விளக்கம்</span><br>
+    உயர்வெப்ப நிலையில் உள்ள ஒரு பொருள் வெப்பத்தை இழக்கும் வீதம் (<span class="frac"><span class="num">dT</span><span class="den">dt</span></span>), அப்பொருளுக்கும் சுற்றுப்புறச் சூழலுக்கும் இடையிலுள்ள மிகுதி வெப்பநிலைக்கு <strong>[T &minus; T<sub>0</sub>]</strong> நேர்த்தகவில் இருக்கும். நேரம் செல்லச் செல்ல மிகுதி வெப்பநிலை குறைவதால் குளிர்வு வரைகோடு (நேரம் vs மிகுதி வெப்பநிலை) கீழ்நோக்கிச் சரியும்.
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="f-row"><span class="frac"><span class="num">dT</span><span class="den">dt</span></span> &prop; [ T &minus; T<sub>0</sub> ]</div>
+      <div style="font-size:0.86rem; color:#475569; margin-top:4px;">மிகுதி வெப்பநிலை = [ T &minus; T<sub>0</sub> ] (&deg;C)</div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>குறியீடு</th><th>விளக்கம்</th><th>அலகு</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong><span class="frac"><span class="num">dT</span><span class="den">dt</span></span></strong></td><td>வெப்பத்தை இழக்கும் வீதம் (குளிர்வு வீதம்)</td><td>&deg;C s<sup>&minus;1</sup></td></tr>
+        <tr><td><strong>T</strong></td><td>நீரின் வெப்பநிலை</td><td>&deg;C</td></tr>
+        <tr><td><strong>T<sub>0</sub></strong></td><td>அறை வெப்பநிலை</td><td>&deg;C</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2. Interactive Calorimeter Lab -->
+  <div class="section-title">2. கலோரிமானி செய்முறை ஆய்வகம் (INTERACTIVE LAB)</div>
+  <div id="stepExplanation" class="concept-box">
+    <span class="tag">📘 படி 1: கருவிகளை இணைத்தல்</span><br>
+    <span id="whyText">இடதுபுறம் உள்ள 7 கருவிகளையும் கிளிக் செய்தோ அல்லது <strong>⚡ அனைத்தையும் இணை</strong> பொத்தானை அழுத்தியோ கலோரிமானி அமைப்பை உருவாக்கவும்.</span>
+  </div>
+
+  <div class="lab-workspace">
+    <!-- Left Apparatus Tray -->
+    <div class="apparatus-tray">
+      <div class="tray-title">🧰 தேவையான கருவிகள்</div>
+      <div style="font-size:0.75rem; color:#475569;">கிளிக் செய்து இணைக்கவும் (❌ நீக்கவும்):</div>
+
+      <div class="app-row">
+        <button class="app-item" id="item-Stand" onclick="connectItem('Stand')"><span>1. பற்றுக்கருவி மற்றும் தாங்கி</span><span class="plus-icon" id="chk-Stand">+</span></button>
+        <button class="remove-btn" id="rem-Stand" onclick="disconnectItem('Stand')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Calorimeter" onclick="connectItem('Calorimeter')"><span>2. கலக்கியுடன் கூடிய கலோரிமானி</span><span class="plus-icon" id="chk-Calorimeter">+</span></button>
+        <button class="remove-btn" id="rem-Calorimeter" onclick="disconnectItem('Calorimeter')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Cork" onclick="connectItem('Cork')"><span>3. துளையிடப்பட்ட இரப்பர் தக்கை</span><span class="plus-icon" id="chk-Cork">+</span></button>
+        <button class="remove-btn" id="rem-Cork" onclick="disconnectItem('Cork')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Thermometer" onclick="connectItem('Thermometer')"><span>4. வெப்பநிலைமானி</span><span class="plus-icon" id="chk-Thermometer">+</span></button>
+        <button class="remove-btn" id="rem-Thermometer" onclick="disconnectItem('Thermometer')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-StopClock" onclick="connectItem('StopClock')"><span>5. நிறுத்துக் கடிகாரம்</span><span class="plus-icon" id="chk-StopClock">+</span></button>
+        <button class="remove-btn" id="rem-StopClock" onclick="disconnectItem('StopClock')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Heater" onclick="connectItem('Heater')"><span>6. சூடேற்றும் சாதனம்</span><span class="plus-icon" id="chk-Heater">+</span></button>
+        <button class="remove-btn" id="rem-Heater" onclick="disconnectItem('Heater')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Water" onclick="connectItem('Water')"><span>7. சூடான நீர் (~90 &deg;C)</span><span class="plus-icon" id="chk-Water">+</span></button>
+        <button class="remove-btn" id="rem-Water" onclick="disconnectItem('Water')">❌</button>
+      </div>
+
+      <div class="tray-actions">
+        <button class="auto-connect-btn" onclick="connectAll()">⚡ அனைத்தையும் இணை</button>
+        <button class="disconnect-all-btn" onclick="disconnectAll()">🔄 நீக்கு</button>
+      </div>
+    </div>
+
+    <!-- Right Calorimeter Stage -->
+    <div class="circuit-stage">
+      <div id="statusBanner" class="status-banner">
+        ⚠️ கருவிகள் முழுமையாக இணைக்கப்படவில்லை (0/7). அனைத்து கருவிகளையும் இணைக்கவும்!
+      </div>
+
+      <div class="setup-readout-grid">
+        <div class="setup-box">
+          <svg viewBox="0 0 360 190" style="width:100%; height:auto; max-height:180px;">
+            <g id="svg-Stand" style="display:none;">
+              <polygon points="15,172 215,172 248,156 48,156" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/>
+              <rect x="195" y="12" width="8" height="146" fill="#64748b"/>
+              <rect x="65" y="28" width="132" height="7" fill="#64748b"/>
+              <rect x="191" y="25" width="16" height="13" rx="2" fill="#334155"/>
+              <line x1="132" y1="35" x2="98" y2="92" stroke="#1e293b" stroke-width="1.6"/>
+              <line x1="132" y1="35" x2="166" y2="92" stroke="#1e293b" stroke-width="1.6"/>
+            </g>
+
+            <g id="svg-Heater" style="display:none;">
+              <rect x="104" y="142" width="56" height="11" rx="3" fill="#475569"/>
+              <path d="M132,142 C124,130 128,120 132,114 C136,120 140,130 132,142 Z" fill="#f97316"/>
+              <path d="M132,142 C128,134 130,127 132,123 C134,127 136,134 132,142 Z" fill="#facc15"/>
+            </g>
+
+            <g id="svg-Calorimeter" style="display:none;">
+              <rect x="98" y="86" width="68" height="52" rx="6" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+              <line x1="112" y1="78" x2="112" y2="134" stroke="#94a3b8" stroke-width="2"/>
+              <circle cx="112" cy="76" r="3" fill="#64748b"/>
+            </g>
+
+            <g id="svg-Water" style="display:none;">
+              <rect x="100" y="98" width="64" height="38" rx="4" fill="#38bdf8" fill-opacity="0.72"/>
+              <line x1="101" y1="98" x2="163" y2="98" stroke="#0284c7" stroke-width="1.5"/>
+              <text x="132" y="124" font-size="8.5" font-weight="bold" fill="#0c4a6e" text-anchor="middle">சூடான நீர்</text>
+            </g>
+
+            <g id="svg-Cork" style="display:none;">
+              <polygon points="108,80 156,80 150,89 114,89" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>
+            </g>
+
+            <g id="svg-Thermometer" style="display:none;">
+              <rect x="129" y="34" width="6" height="68" rx="3" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4"/>
+              <g id="thermoDynamicLayer"></g>
+              <circle cx="132" cy="104" r="4.5" fill="#dc2626" stroke="#0f172a" stroke-width="1.2"/>
+              <rect x="142" y="42" width="54" height="24" rx="4" fill="#0f172a" stroke="#facc15" stroke-width="1.4"/>
+              <text id="thermoSvgText" x="169" y="58" font-size="10" font-weight="bold" fill="#facc15" text-anchor="middle">90.0°C</text>
+            </g>
+
+            <g id="svg-StopClock" style="display:none;">
+              <circle cx="298" cy="74" r="30" fill="#fefce8" stroke="#1e3a8a" stroke-width="2.5"/>
+              <line x1="298" y1="74" x2="314" y2="54" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="298" cy="74" r="3" fill="#0f172a"/>
+              <text x="298" y="118" font-size="9" font-weight="bold" fill="#1e3a8a" text-anchor="middle">நிறுத்துக் கடிகாரம்</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="readout-panel">
+          <div class="digital-box">
+            <span class="digital-label">⏱️ நேரம் (t)</span>
+            <span class="digital-val" id="dispTime">0 s</span>
+          </div>
+          <div class="digital-box">
+            <span class="digital-label">🌡️ வெப்பநிலைமானி (T)</span>
+            <span class="digital-val" id="dispTemp">90.0 &deg;C</span>
+          </div>
+          <div class="digital-box">
+            <span class="digital-label">📉 மிகுதி வெப்பநிலை (T &minus; T<sub>0</sub>)</span>
+            <span class="digital-val exc" id="dispExcess">61.0 &deg;C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider & Record Controls -->
+      <div class="controls-bar">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <strong style="font-size:0.85rem; color:#1e3a8a;">நேரப் படி (0 s முதல் 1980 s வரை):</strong>
+          <input type="range" id="ctrlSlider" min="0" max="11" step="1" value="0" style="flex:1;" oninput="onSliderChange(this.value)">
+          <button class="btn btn-step" onclick="stepSlider(-1)">&minus;</button>
+          <button class="btn btn-step" onclick="stepSlider(1)">+</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-rec" onclick="recordCurrentReading()">📥 அளவீட்டைப் பதிவு செய்</button>
+          <button class="btn btn-rec-all" onclick="autoFillAll()">⚡ அனைத்து அளவீடுகளையும் எடு</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Observation Table (Left) & In-Graph Magnifying Lens (Right) -->
+  <div class="section-title">
+    <span>3. அட்டவணை மற்றும் வரைபட ஜூம் லென்ஸ்</span>
+  </div>
+
+  <div class="obs-graph-grid">
+    <!-- Left Column: Observation Table -->
+    <div class="table-card">
+      <div class="room-temp-banner">
+        <span>அறை வெப்பநிலை: T<sub>0</sub> = <span id="roomTempLabel">29</span> &deg;C</span>
+        <button class="btn btn-del" onclick="clearTable()">🗑️ அழி</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>வ.எண்</th>
+            <th>நேரம், t<br>(s)</th>
+            <th>நீரின் வெப்பநிலை, T<br>(&deg;C)</th>
+            <th>மிகுதி வெப்பநிலை<br>[T &minus; T<sub>0</sub>] (&deg;C)</th>
+          </tr>
+        </thead>
+        <tbody id="obsTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Right Column: Cooling Curve Graph with In-Graph Magnifying Glass -->
+    <div class="graph-card">
+      <div class="graph-header">
+        <div>
+          <strong style="color:#1e3a8a; font-size:0.95rem;">📈 குளிர்வு வரைகோடு — நேரம் (s) vs மிகுதி வெப்பநிலை [T &minus; T<sub>0</sub>] (&deg;C)</strong>
+          <div style="margin-top:4px;">
+            <button id="toggleLensBtn" class="btn btn-toggle active" onclick="toggleInGraphLens()">🔍 ஜூம் லென்ஸ்: ON</button>
+            <span style="font-size:0.75rem; color:#475569; margin-left:6px;">(புள்ளி மேல் மவுஸ் வைத்தால் அங்கேயே ஜூம் ஆகும்)</span>
+          </div>
+        </div>
+        <div class="scale-badge">
+          <strong>அளவுத்திட்டம்:</strong><br>
+          X அச்சு: 1 அலகு = 180 s | Y அச்சு: 1 அலகு = 5 &deg;C
+        </div>
+      </div>
+
+      <svg id="coolGraphSvg" viewBox="0 0 560 460"
+           style="width:100%; height:auto; background:#fffafa; border:1.5px solid #fca5a5; border-radius:6px; cursor:crosshair;"
+           onmousemove="handleGraphHover(event)"
+           onmouseleave="handleGraphLeave()"
+           onclick="handleGraphClick(event)"></svg>
+
+      <div class="record-helper-strip" id="recordGuideStrip">
+        <span>📏 <strong>Record Graph Sheet குறிப்பு:</strong> வரைபடத்தில் உள்ள புள்ளி மேல் மவுஸை வைக்கவும் — எத்தனை பெரிய பெட்டி &amp; சின்ன கோடு தள்ளி புள்ளி வைக்க வேண்டும் எனக் காட்டும்!</span>
+      </div>
+
+      <div class="graph-readout-strip" id="graphReadoutStrip">
+        <span>தொடக்க மிகுதி வெப்பநிலை = ____ &deg;C</span>
+        <span>இறுதி மிகுதி வெப்பநிலை = ____ &deg;C</span>
+        <span>பதிவு செய்தவை = 0 / 12</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Calculations for All Readings -->
+  <div class="section-title">4. அனைத்து அளவீடுகளுக்கான மிகுதி வெப்பநிலை [T &minus; T<sub>0</sub>] கணக்கீடு</div>
+  <div class="calc-card" id="calcBox">
+    <div class="calc-sub-title">அனைத்து அளவீடுகளுக்கான மிகுதி வெப்பநிலை [T &minus; T<sub>0</sub>]:</div>
+    <div class="math-line">அட்டவணையில் அளவீடுகளைப் பதிவு செய்தால் அனைத்து அளவீடுகளுக்கும் [T &minus; T<sub>0</sub>] கணக்கீடு தோன்றும்.</div>
+  </div>
+
+  <!-- 5. Procedure -->
+  <div class="section-title">5. செய்முறை (PROCEDURE)</div>
+  <div class="procedure-card">
+    <ul>
+      <li>வெப்பநிலைமானியைப் பயன்படுத்தி அறை வெப்பநிலை (<strong>T<sub>0</sub></strong>)-ஐ குறித்துக் கொள்ள வேண்டும்.</li>
+      <li>ஏறத்தாழ 90 &deg;C வெப்பநிலையில் உள்ள சூடான நீர் கலோரிமானியில் நிரப்பப்பட்டு, துளையிடப்பட்ட இரப்பர் தக்கையால் மூடப்படுகிறது.</li>
+      <li>தக்கையில் உள்ள துளையின் வழியாக வெப்பநிலைமானியைச் சொருகி நீரை மெதுவாகக் கலக்க வேண்டும்.</li>
+      <li>நிறுத்துக் கடிகாரத்தை இயக்கி, சீரான நேர இடைவெளிகளில் (180 s) நீரின் வெப்பநிலை (<strong>T</strong>) குறித்துக் கொள்ளப்படுகிறது.</li>
+      <li>ஒவ்வொரு அளவீட்டிற்கும் மிகுதி வெப்பநிலை <strong>[T &minus; T<sub>0</sub>]</strong> கணக்கிடப்படுகிறது.</li>
+      <li>நேரத்தை (s) X அச்சிலும், மிகுதி வெப்பநிலையை <strong>[T &minus; T<sub>0</sub>] (&deg;C)</strong> Y அச்சிலும் கொண்டு வரைபடம் வரையப்படுகிறது.</li>
+    </ul>
+    <div class="boxed-formula"><span class="frac"><span class="num">dT</span><span class="den">dt</span></span> &prop; [ T &minus; T<sub>0</sub> ]</div>
+  </div>
+
+  <!-- 6. Result -->
+  <div class="section-title">6. முடிவு (RESULT)</div>
+  <div class="final-result">
+    குளிர்வு வரைகோடு (நேரம் vs மிகுதி வெப்பநிலை) வரையப்பட்டு <strong>நியூட்டனின் குளிர்வு விதி</strong> சரிபார்க்கப்பட்டது.
+  </div>
+</div>
+
+<!-- Viva Modal -->
+<div id="vivaModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#1e3a8a;">❓ வாய்வழி கேள்விகள் — நியூட்டனின் குளிர்வு விதி</h3>
+
+    <p><strong>1. குளிர்வு வரைகோட்டில் Y அச்சில் குறிக்கப்படுவது எது?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! மிகுதி வெப்பநிலை [T − T₀] Y அச்சிலும், நேரம் (t) X அச்சிலும் குறிக்கப்படுகிறது.')">மிகுதி வெப்பநிலை [T &minus; T<sub>0</sub>] (&deg;C)</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு! நேரம் X அச்சில் குறிக்கப்படுகிறது.')">நேரம் (s)</button>
+
+    <p style="margin-top:12px;"><strong>2. சூடான நீர் எப்போது வேகமாகக் குளிரும்?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! மிகுதி வெப்பநிலை [T − T₀] அதிகமாக இருக்கும்போது குளிர்வு வீதம் அதிகமாக இருக்கும்.')">மிகுதி வெப்பநிலை [T &minus; T<sub>0</sub>] அதிகமாக இருக்கும்போது</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">அறை வெப்பநிலையை அடைந்தவுடன்</button>
+
+    <p style="margin-top:12px;"><strong>3. தாமிரக் கலோரிமானி ஏன் பயன்படுத்தப்படுகிறது?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! தாமிரத்திற்கு அதிக வெப்பக் கடத்துத்திறனும் குறைந்த தன்வெப்ப ஏற்புத்திறனும் உள்ளதால் விரைவில் வெப்பச் சமநிலையை அடையும்.')">அதிக வெப்பக் கடத்துத்திறன் மற்றும் குறைந்த தன்வெப்ப ஏற்புத்திறன்</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">அதிக மின்தடை</button>
+
+    <div id="vivaFeedback" style="margin-top:12px; font-weight:bold; padding:8px; border-radius:6px;"></div>
+    <br>
+    <button class="btn" style="background:#334155;" onclick="closeViva()">மூடு</button>
+  </div>
+</div>
+
+<script>
+  let currentTeam = 1;
+  const APPARATUS = ['Stand', 'Calorimeter', 'Cork', 'Thermometer', 'StopClock', 'Heater', 'Water'];
+  let connected = { Stand: false, Calorimeter: false, Cork: false, Thermometer: false, StopClock: false, Heater: false, Water: false };
+
+  let sliderIdx = 0;
+  let obsData = new Array(12).fill(null);
+
+  let lensEnabled = true;
+  let hoverLens = { active: false, x: 0, y: 0, snapPt: null };
+
+  const teamSelect = document.getElementById('teamSelect');
+  for (let t = 1; t <= 30; t++) {
+    const opt = document.createElement('option');
+    opt.value = t;
+    opt.innerText = `Team ${t}`;
+    teamSelect.appendChild(opt);
+  }
+
+  function getTeamCoolingData() {
+    const t0 = 29 + ((currentTeam - 1) % 4);
+    const teamOffset = +(((currentTeam - 1) % 5) * 0.5).toFixed(1);
+
+    const baseT = [90.0, 84.0, 78.0, 73.5, 69.5, 66.0, 62.5, 60.0, 57.5, 55.0, 53.5, 51.0];
+    const rows = [];
+    for (let i = 0; i < 12; i++) {
+      const time = i * 180;
+      const temp = +(baseT[i] + teamOffset).toFixed(1);
+      const excess = +(temp - t0).toFixed(1);
+      rows.push({ index: i, time, temp, excess, t0 });
+    }
+    return { t0, rows };
+  }
+
+  function buildTable() {
+    let html = '';
+    for (let i = 0; i < 12; i++) {
+      html += `<tr>
+        <td>${i + 1}</td>
+        <td id="t_time_${i}" class="val-cell">-</td>
+        <td id="t_temp_${i}" class="val-cell">-</td>
+        <td id="t_exc_${i}" class="val-exc">-</td>
+      </tr>`;
+    }
+    document.getElementById('obsTableBody').innerHTML = html;
+  }
+
+  function changeTeam(t) {
+    currentTeam = parseInt(t);
+    const { t0 } = getTeamCoolingData();
+    document.getElementById('roomTempLabel').innerText = t0;
+    clearTable();
+    updateReadoutPanel();
+    drawGraphAndCalculate();
+    setExplanation('', `👥 Team ${currentTeam} தேர்ந்தெடுக்கப்பட்டது`, `அறை வெப்பநிலை T₀ = ${t0} °C மற்றும் Team ${currentTeam}-க்கான அளவீடுகள் தயார்.`);
+  }
+
+  function setExplanation(type, tag, msg) {
+    const box = document.getElementById('stepExplanation');
+    box.className = 'concept-box' + (type ? ' ' + type : '');
+    box.innerHTML = `<span class="tag">${tag}</span><br>${msg}`;
+  }
+
+  function isAllConnected() {
+    return APPARATUS.every(k => connected[k]);
+  }
+
+  function refreshApparatusUI() {
+    let count = 0;
+    APPARATUS.forEach(item => {
+      const btn = document.getElementById('item-' + item);
+      const chk = document.getElementById('chk-' + item);
+      const rem = document.getElementById('rem-' + item);
+      const svgEl = document.getElementById('svg-' + item);
+
+      if (connected[item]) {
+        count++;
+        btn.classList.add('connected');
+        chk.innerText = '✅';
+        chk.className = '';
+        rem.style.display = 'inline-flex';
+        if (svgEl) svgEl.style.display = 'block';
+      } else {
+        btn.classList.remove('connected');
+        chk.innerText = '+';
+        chk.className = 'plus-icon';
+        rem.style.display = 'none';
+        if (svgEl) svgEl.style.display = 'none';
+      }
+    });
+
+    const banner = document.getElementById('statusBanner');
+    if (count === 7) {
+      banner.className = 'status-banner ready';
+      banner.innerText = '✅ அனைத்து 7 கருவிகளும் இணைக்கப்பட்டன! ஸ்லைடரை நகர்த்தவும் அல்லது அனைத்து அளவீடுகளையும் எடுக்கவும்.';
+    } else {
+      banner.className = 'status-banner';
+      banner.innerText = `⚠️ கருவிகள் முழுமையாக இணைக்கப்படவில்லை (${count}/7). அனைத்து கருவிகளையும் இணைக்கவும்!`;
+    }
+    updateReadoutPanel();
+  }
+
+  function connectItem(item) { connected[item] = true; refreshApparatusUI(); }
+  function disconnectItem(item) { connected[item] = false; refreshApparatusUI(); }
+  function connectAll() {
+    APPARATUS.forEach(k => { connected[k] = true; });
+    refreshApparatusUI();
+    setExplanation('success', '⚡ அனைத்து கருவிகளும் இணைக்கப்பட்டன', 'வெப்பநிலைமானி அளவீடு, அனைத்து கணக்கீடுகள், மற்றும் வரைபட ஜூம் லென்ஸ் தயார்.');
+  }
+  function disconnectAll() {
+    APPARATUS.forEach(k => { connected[k] = false; });
+    refreshApparatusUI();
+  }
+
+  function onSliderChange(val) {
+    sliderIdx = parseInt(val);
+    updateReadoutPanel();
+  }
+
+  function stepSlider(delta) {
+    sliderIdx = Math.max(0, Math.min(11, sliderIdx + delta));
+    document.getElementById('ctrlSlider').value = sliderIdx;
+    updateReadoutPanel();
+  }
+
+  function renderThermometerReading(tempVal, active) {
+    const layer = document.getElementById('thermoDynamicLayer');
+    const txtEl = document.getElementById('thermoSvgText');
+    if (!layer || !txtEl) return;
+
+    const minScale = 20, maxScale = 100;
+    const yBot = 98, yTop = 38;
+    const clampedT = active ? Math.max(minScale, Math.min(maxScale, tempVal)) : minScale;
+    const frac = (clampedT - minScale) / (maxScale - minScale);
+    const colY = yBot - frac * (yBot - yTop);
+
+    let ticks = '';
+    for (let deg = 20; deg <= 100; deg += 20) {
+      const ty = yBot - ((deg - minScale) / (maxScale - minScale)) * (yBot - yTop);
+      ticks += `<line x1="127" y1="${ty.toFixed(1)}" x2="129" y2="${ty.toFixed(1)}" stroke="#0f172a" stroke-width="1"/>`;
+    }
+
+    layer.innerHTML = `
+      <rect x="130.5" y="${colY.toFixed(1)}" width="3" height="${Math.max(2, yBot - colY).toFixed(1)}" fill="#dc2626"/>
+      ${ticks}
+    `;
+    txtEl.textContent = active ? `${tempVal.toFixed(1)}°C` : '--.-°C';
+  }
+
+  function updateReadoutPanel() {
+    const { rows, t0 } = getTeamCoolingData();
+    const pt = rows[sliderIdx];
+    const active = isAllConnected();
+    document.getElementById('dispTime').innerText = active ? `${pt.time} s` : '0 s';
+    document.getElementById('dispTemp').innerText = active ? `${pt.temp.toFixed(1)} °C` : `${t0.toFixed(1)} °C`;
+    document.getElementById('dispExcess').innerText = active ? `${pt.excess.toFixed(1)} °C` : '0.0 °C';
+    renderThermometerReading(pt.temp, active);
+  }
+
+  function recordCurrentReading() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ கருவிகள் முழுமையடையவில்லை', 'முதலில் அனைத்து 7 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    const { rows } = getTeamCoolingData();
+    const pt = rows[sliderIdx];
+    obsData[sliderIdx] = { ...pt };
+    document.getElementById(`t_time_${sliderIdx}`).innerText = pt.time;
+    document.getElementById(`t_temp_${sliderIdx}`).innerText = pt.temp.toFixed(1);
+    document.getElementById(`t_exc_${sliderIdx}`).innerText = pt.excess.toFixed(1);
+    drawGraphAndCalculate();
+  }
+
+  function autoFillAll() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ கருவிகள் முழுமையடையவில்லை', 'முதலில் அனைத்து 7 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    const { rows } = getTeamCoolingData();
+    rows.forEach((pt, idx) => {
+      obsData[idx] = { ...pt };
+      document.getElementById(`t_time_${idx}`).innerText = pt.time;
+      document.getElementById(`t_temp_${idx}`).innerText = pt.temp.toFixed(1);
+      document.getElementById(`t_exc_${idx}`).innerText = pt.excess.toFixed(1);
+    });
+    setExplanation('success', '⚡ அனைத்து 12 அளவீடுகளும் பதிவாயின', 'அனைத்து [T − T₀] கணக்கீடுகளும் குளிர்வு வரைகோடும் புதுப்பிக்கப்பட்டன.');
+    drawGraphAndCalculate();
+  }
+
+  function clearTable() {
+    obsData = new Array(12).fill(null);
+    for (let i = 0; i < 12; i++) {
+      document.getElementById(`t_time_${i}`).innerText = '-';
+      document.getElementById(`t_temp_${i}`).innerText = '-';
+      document.getElementById(`t_exc_${i}`).innerText = '-';
+    }
+    drawGraphAndCalculate();
+  }
+
+  const OX = 65;
+  const OY = 415;
+  const pxPerSec = 22 / 180;
+  const pxPerDeg = 22 / 5;
+  const tMax = 2160;
+  const excMax = 65;
+
+  function getRecordSheetBoxGuide(pt) {
+    const xBig = Math.round(pt.time / 180);
+    const totalYSmall = Math.round(pt.excess / 0.5);
+    const yBig = Math.floor(totalYSmall / 10);
+    const ySmall = totalYSmall % 10;
+    const yDesc = ySmall === 0 ? `${yBig} பெரிய பெட்டி` : `${yBig} பெரிய பெட்டி + ${ySmall} சின்ன கோடு`;
+    return {
+      shortText: `X: ${xBig} பெட்டி | Y: ${yBig} பெட்டி ${ySmall > 0 ? `+ ${ySmall} கோடு` : ''}`,
+      fullHtml: `<span>📏 <strong>Record Graph Sheet:</strong> X அச்சு: <strong>${xBig} பெரிய பெட்டி</strong>, Y அச்சு: <strong>${yDesc}</strong></span> <span class="coord-pill">(${pt.time} s, ${pt.excess.toFixed(1)} °C)</span>`
+    };
+  }
+
+  function findNearestDataPoint(svgX, svgY) {
+    const { rows } = getTeamCoolingData();
+    let best = null, bestDist = Infinity;
+    rows.forEach((pt, idx) => {
+      const px = OX + pt.time * pxPerSec;
+      const py = OY - pt.excess * pxPerDeg;
+      const d = Math.hypot(svgX - px, svgY - py);
+      if (d < bestDist) {
+        bestDist = d;
+        best = { index: idx, time: pt.time, temp: pt.temp, excess: pt.excess, px, py };
+      }
+    });
+    return bestDist <= 38 ? best : null;
+  }
+
+  function getSvgEventCoords(evt) {
+    const svg = document.getElementById('coolGraphSvg');
+    const rect = svg.getBoundingClientRect();
+    return {
+      x: (evt.clientX - rect.left) * (560 / rect.width),
+      y: (evt.clientY - rect.top) * (460 / rect.height)
+    };
+  }
+
+  function toggleInGraphLens() {
+    lensEnabled = !lensEnabled;
+    const btn = document.getElementById('toggleLensBtn');
+    btn.classList.toggle('active', lensEnabled);
+    btn.innerText = lensEnabled ? '🔍 ஜூம் லென்ஸ்: ON' : '🔍 ஜூம் லென்ஸ்: OFF';
+    if (!lensEnabled) hoverLens.active = false;
+    drawGraphAndCalculate();
+  }
+
+  function handleGraphHover(evt) {
+    if (!lensEnabled) return;
+    const coords = getSvgEventCoords(evt);
+    const snapPt = findNearestDataPoint(coords.x, coords.y);
+    hoverLens = {
+      active: true,
+      x: snapPt ? snapPt.px : coords.x,
+      y: snapPt ? snapPt.py : coords.y,
+      snapPt
+    };
+
+    const strip = document.getElementById('recordGuideStrip');
+    if (snapPt) {
+      strip.innerHTML = getRecordSheetBoxGuide(snapPt).fullHtml;
+    } else {
+      strip.innerHTML = `<span>📏 <strong>Record Graph Sheet குறிப்பு:</strong> வரைபடத்தில் உள்ள புள்ளி மேல் மவுஸை வைக்கவும் — எத்தனை பெரிய பெட்டி &amp; சின்ன கோடு தள்ளி புள்ளி வைக்க வேண்டும் எனக் காட்டும்!</span>`;
+    }
+    drawGraphAndCalculate();
+  }
+
+  function handleGraphLeave() {
+    if (hoverLens.active) {
+      hoverLens.active = false;
+      drawGraphAndCalculate();
+    }
+  }
+
+  function handleGraphClick(evt) {
+    const coords = getSvgEventCoords(evt);
+    const snapPt = findNearestDataPoint(coords.x, coords.y);
+    if (!snapPt) return;
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ கருவிகள் முழுமையடையவில்லை', 'முதலில் அனைத்து 7 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    obsData[snapPt.index] = { index: snapPt.index, time: snapPt.time, temp: snapPt.temp, excess: snapPt.excess, t0: getTeamCoolingData().t0 };
+    document.getElementById(`t_time_${snapPt.index}`).innerText = snapPt.time;
+    document.getElementById(`t_temp_${snapPt.index}`).innerText = snapPt.temp.toFixed(1);
+    document.getElementById(`t_exc_${snapPt.index}`).innerText = snapPt.excess.toFixed(1);
+    drawGraphAndCalculate();
+  }
+
+  function buildGraphSceneMarkup(includePlotted) {
+    let s = '';
+    const xEndPx = OX + tMax * pxPerSec;
+    const yTopPx = OY - excMax * pxPerDeg;
+
+    const minorX = 2.2;
+    for (let x = OX; x <= xEndPx + 0.5; x += minorX) {
+      const boxPos = (x - OX) / 22;
+      const isMajor = Math.abs(boxPos - Math.round(boxPos)) < 0.04;
+      s += `<line x1="${x.toFixed(1)}" y1="${yTopPx.toFixed(1)}" x2="${x.toFixed(1)}" y2="${OY}" stroke="${isMajor ? '#f87171' : '#fecaca'}" stroke-width="${isMajor ? 1.15 : 0.65}"/>`;
+    }
+
+    const minorY = 2.2;
+    for (let y = OY; y >= yTopPx - 0.5; y -= minorY) {
+      const boxPos = (OY - y) / 22;
+      const isMajor = Math.abs(boxPos - Math.round(boxPos)) < 0.04;
+      s += `<line x1="${OX}" y1="${y.toFixed(1)}" x2="${xEndPx.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${isMajor ? '#f87171' : '#fecaca'}" stroke-width="${isMajor ? 1.15 : 0.65}"/>`;
+    }
+
+    s += `<line x1="${OX}" y1="${OY}" x2="${xEndPx + 10}" y2="${OY}" stroke="#0f172a" stroke-width="2"/>`;
+    s += `<line x1="${OX}" y1="${OY}" x2="${OX}" y2="${yTopPx - 10}" stroke="#0f172a" stroke-width="2"/>`;
+    s += `<text x="${OX - 10}" y="${OY + 14}" font-size="10" font-weight="bold">0</text>`;
+    s += `<text x="${xEndPx + 6}" y="${OY - 8}" font-size="10.5" font-weight="bold" fill="#1e3a8a" text-anchor="end">நேரம் (s)</text>`;
+    s += `<text x="${OX + 8}" y="${yTopPx - 6}" font-size="10" font-weight="bold" fill="#1e3a8a">மிகுதி வெப்பநிலை [T − T₀] (°C)</text>`;
+
+    for (let t = 180; t <= tMax; t += 180) {
+      const vx = OX + t * pxPerSec;
+      s += `<line x1="${vx.toFixed(1)}" y1="${OY - 3}" x2="${vx.toFixed(1)}" y2="${OY + 3}" stroke="#0f172a" stroke-width="1.3"/>`;
+      if ((t / 180) % 2 === 0 || t === 1980) {
+        s += `<text x="${vx.toFixed(1)}" y="${OY + 15}" font-size="8.5" font-weight="bold" text-anchor="middle">${t}</text>`;
+      }
+    }
+
+    for (let u = 5; u <= excMax; u += 5) {
+      const vy = OY - u * pxPerDeg;
+      s += `<line x1="${OX - 3}" y1="${vy.toFixed(1)}" x2="${OX + 3}" y2="${vy.toFixed(1)}" stroke="#0f172a" stroke-width="1.3"/>`;
+      if (u % 10 === 0 || u === 55) {
+        s += `<text x="${OX - 7}" y="${(vy + 3).toFixed(1)}" font-size="9" font-weight="bold" text-anchor="end">${u}</text>`;
+      }
+    }
+
+    if (!includePlotted) return s;
+
+    const valid = obsData.filter(d => d !== null).sort((a, b) => a.time - b.time);
+    if (valid.length > 0) {
+      let pathD = `M ${(OX + valid[0].time * pxPerSec).toFixed(1)} ${(OY - valid[0].excess * pxPerDeg).toFixed(1)}`;
+      for (let i = 1; i < valid.length; i++) {
+        pathD += ` L ${(OX + valid[i].time * pxPerSec).toFixed(1)} ${(OY - valid[i].excess * pxPerDeg).toFixed(1)}`;
+      }
+      s += `<path d="${pathD}" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>`;
+      valid.forEach(pt => {
+        s += `<circle cx="${(OX + pt.time * pxPerSec).toFixed(1)}" cy="${(OY - pt.excess * pxPerDeg).toFixed(1)}" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>`;
+      });
+    }
+
+    return s;
+  }
+
+  function drawGraphAndCalculate() {
+    const svg = document.getElementById('coolGraphSvg');
+    const baseScene = buildGraphSceneMarkup(true);
+    let html = baseScene;
+
+    if (lensEnabled && hoverLens.active) {
+      const r = 66, zoom = 2.5;
+      const lx = Math.max(r + 8, Math.min(560 - r - 8, hoverLens.x));
+      const ly = Math.max(r + 8, Math.min(460 - r - 8, hoverLens.y));
+      const tx = lx - hoverLens.x * zoom;
+      const ty = ly - hoverLens.y * zoom;
+
+      html += `
+        <defs><clipPath id="coolLensClip"><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}"/></clipPath></defs>
+        <g clip-path="url(#coolLensClip)">
+          <rect x="${(lx - r).toFixed(1)}" y="${(ly - r).toFixed(1)}" width="${r * 2}" height="${r * 2}" fill="#fffafa"/>
+          <g transform="translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${zoom})">${baseScene}</g>
+          <line x1="${(lx - 14).toFixed(1)}" y1="${ly.toFixed(1)}" x2="${(lx + 14).toFixed(1)}" y2="${ly.toFixed(1)}" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="2,2"/>
+          <line x1="${lx.toFixed(1)}" y1="${(ly - 14).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + 14).toFixed(1)}" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="2,2"/>
+        </g>
+        <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}" fill="none" stroke="#1e3a8a" stroke-width="3.4"/>
+        <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${r - 2}" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+      `;
+
+      if (hoverLens.snapPt) {
+        const pt = hoverLens.snapPt;
+        const badgeW = 172, badgeH = 36;
+        const bx = Math.max(8, Math.min(560 - badgeW - 8, lx - badgeW / 2));
+        const by = ly - r - badgeH - 6 > 6 ? ly - r - badgeH - 6 : ly + r + 8;
+        html += `
+          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${badgeW}" height="${badgeH}" rx="6" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+          <text x="${(bx + badgeW / 2).toFixed(1)}" y="${(by + 14).toFixed(1)}" font-size="10" font-weight="bold" fill="#facc15" text-anchor="middle">(${pt.time} s, ${pt.excess.toFixed(1)} °C)</text>
+          <text x="${(bx + badgeW / 2).toFixed(1)}" y="${(by + 28).toFixed(1)}" font-size="9" font-weight="bold" fill="#86efac" text-anchor="middle">${getRecordSheetBoxGuide(pt).shortText}</text>
+        `;
+      }
+    }
+
+    svg.innerHTML = html;
+
+    const valid = obsData.filter(d => d !== null).sort((a, b) => a.time - b.time);
+    const { t0 } = getTeamCoolingData();
+
+    if (valid.length >= 1) {
+      const first = valid[0];
+      const last = valid[valid.length - 1];
+
+      document.getElementById('graphReadoutStrip').innerHTML = `
+        <span>தொடக்க [T − T₀] = <strong>${first.excess.toFixed(1)} °C</strong></span>
+        <span>இறுதி [T − T₀] = <strong>${last.excess.toFixed(1)} °C</strong></span>
+        <span>பதிவு செய்தவை = <strong>${valid.length} / 12</strong></span>
+      `;
+
+      let allStepsHtml = '<div class="steps-grid">';
+      valid.forEach((pt, idx) => {
+        allStepsHtml += `
+          <div class="sub-step-box">
+            #${idx + 1} (t=${pt.time}s): <span class="sub-val-hi">${pt.temp.toFixed(1)}</span> &minus; <span class="sub-val-lo">${t0}</span> = <span class="sub-val-res">${pt.excess.toFixed(1)} &deg;C</span>
+          </div>
+        `;
+      });
+      allStepsHtml += '</div>';
+
+      document.getElementById('calcBox').innerHTML = `
+        <div class="calc-sub-title">அனைத்து ${valid.length} அளவீடுகளுக்கான மிகுதி வெப்பநிலை [T &minus; T<sub>0</sub>] (அறை வெப்பநிலை T<sub>0</sub> = ${t0} &deg;C):</div>
+        ${allStepsHtml}
+      `;
+    } else {
+      document.getElementById('graphReadoutStrip').innerHTML = `
+        <span>தொடக்க மிகுதி வெப்பநிலை = ____ &deg;C</span>
+        <span>இறுதி மிகுதி வெப்பநிலை = ____ &deg;C</span>
+        <span>பதிவு செய்தவை = 0 / 12</span>
+      `;
+      document.getElementById('calcBox').innerHTML = `
+        <div class="calc-sub-title">அனைத்து அளவீடுகளுக்கான மிகுதி வெப்பநிலை [T &minus; T<sub>0</sub>] (அறை வெப்பநிலை T<sub>0</sub> = ${t0} &deg;C):</div>
+        <div class="math-line">அட்டவணையில் அளவீடுகளைப் பதிவு செய்தால் அனைத்து அளவீடுகளுக்கும் [T &minus; T<sub>0</sub>] கணக்கீடு தோன்றும்.</div>
+      `;
+    }
+  }
+
+  function openViva() { document.getElementById('vivaModal').style.display = 'flex'; }
+  function closeViva() { document.getElementById('vivaModal').style.display = 'none'; }
+  function checkViva(btn, isCorrect, explanation) {
+    const fb = document.getElementById('vivaFeedback');
+    if (isCorrect) {
+      btn.style.background = '#dcfce7'; btn.style.borderColor = '#16a34a';
+      fb.style.background = '#f0fdf4'; fb.style.color = '#15803d'; fb.innerText = '✅ ' + explanation;
+    } else {
+      btn.style.background = '#fee2e2'; btn.style.borderColor = '#dc2626';
+      fb.style.background = '#fef2f2'; fb.style.color = '#b91c1c'; fb.innerText = '❌ ' + explanation;
+    }
+  }
+
+  buildTable();
+  updateReadoutPanel();
+  drawGraphAndCalculate();
+  refreshApparatusUI();
+</script>
+</body>
+</html>
